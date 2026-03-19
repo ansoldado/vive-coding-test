@@ -1,0 +1,18 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Copiar package.json y package-lock.json
+COPY package*.json ./
+
+# Instalar dependencias
+RUN npm install
+
+# Copiar el resto del código (durante desarrollo se usa volumen)
+COPY . .
+
+# Exponer puerto
+EXPOSE 3000
+
+# Hot reload habilitado con NODE_ENV=development
+CMD ["npm", "run", "dev"]
